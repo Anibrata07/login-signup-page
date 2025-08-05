@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Access | Secure Login & Signup</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-header h2 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .form-header p {
+            color: #777;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #4b6cb7;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.2);
+            outline: none;
+        }
+
+        .input-group .icon-input {
+            position: relative;
+        }
+
+        .input-group .icon-input i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        .input-group .icon-input input {
+            padding-left: 45px;
+        }
+
+        .referral-section {
+            background: #f0f5ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px dashed #4b6cb7;
+        }
+
+        .referral-section h3 {
+            color: #4b6cb7;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .referral-section p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .donation-section {
+            background: #fff8e1;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #ffd54f;
+            text-align: center;
+        }
+
+        .donation-section h3 {
+            color: #ff8f00;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .donation-section p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .donation-number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #e65100;
+            background: #fff3e0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: inline-block;
+            letter-spacing: 1px;
+            margin: 10px 0;
+        }
+
+        .btn {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .form-footer a {
+            color: #4b6cb7;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .social-login {
+            margin-top: 25px;
+        }
+
+        .social-login p {
+            text-align: center;
+            position: relative;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .social-login p::before,
+        .social-login p::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: #ddd;
+        }
+
+        .social-login p::before {
+            left: 0;
+        }
+
+        .social-login p::after {
+            right: 0;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #f5f5f5;
+            color: #555;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-icons a.facebook:hover {
+            background: #3b5998;
+            color: white;
+        }
+
+        .social-icons a.google:hover {
+            background: #dd4b39;
+            color: white;
+        }
+
+        .social-icons a.twitter:hover {
+            background: #1da1f2;
+            color: white;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #777;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            margin: 20px 0;
+        }
+
+        .terms input {
+            margin-top: 5px;
+            margin-right: 10px;
+        }
+
+        .terms label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .terms a {
+            color: #4b6cb7;
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .toggle-form p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: #4b6cb7;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn:hover {
+            background: #f0f5ff;
+            text-decoration: underline;
+        }
+
+        /* Hidden class for toggling forms */
+        .hidden {
+            display: none;
+        }
+
+        /* Message display */
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: #4b6cb7;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Account Access</h1>
+            <p>Secure login to your account</p>
+        </div>
+        
+        <div class="form-container">
+            <!-- Login Form -->
+            <div id="loginFormContainer">
+                <div class="form-header">
+                    <h2>Login</h2>
+                    <p>Sign in to your account</p>
+                </div>
+                
+                <div id="loginMessage" class="message hidden"></div>
+                
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="loginEmail">Email Address</label>
+                        <div class="icon-input">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-container">
+                            <div class="icon-input">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                            </div>
+                            <span class="password-toggle" id="loginPasswordToggle">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="loginBtn">Login</button>
+                    
+                    <div class="loading" id="loginLoading">
+                        <div class="spinner"></div>
+                        <p>Authenticating...</p>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                </form>
+                
+                <div class="toggle-form">
+                    <p>Don't have an account?</p>
+                    <button class="toggle-btn" id="showSignup">Create New Account</button>
+                </div>
+            </div>
+            
+            <!-- Signup Form (Initially Hidden) -->
+            <div id="signupFormContainer" class="hidden">
+                <div class="form-header">
+                    <h2>Create Account</h2>
+                    <p>Sign up for a new account</p>
+                </div>
+                
+                <div id="signupMessage" class="message hidden"></div>
+                
+                <form id="signupForm">
+                    <div class="input-group">
+                        <label for="signupName">Full Name</label>
+                        <div class="icon-input">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="signupName" placeholder="Enter your full name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="signupEmail">Email Address</label>
+                        <div class="icon-input">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="password-container">
+                            <div class="icon-input">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="signupPassword" placeholder="Create a password" required minlength="6">
+                            </div>
+                            <span class="password-toggle" id="signupPasswordToggle">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="referral-section">
+                        <h3><i class="fas fa-gift"></i> Referral Code</h3>
+                        <p>Have a referral code? Enter it below to receive exclusive benefits and rewards!</p>
+                        <div class="input-group">
+                            <label for="referralCode">Referral Code (Optional)</label>
+                            <div class="icon-input">
+                                <i class="fas fa-ticket-alt"></i>
+                                <input type="text" id="referralCode" placeholder="Enter referral code">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="donation-section">
+                        <h3><i class="fas fa-heart"></i> Support Our Cause</h3>
+                        <p>Your donations help us continue our mission. Every contribution makes a difference!</p>
+                        <div class="donation-number">+1 (800) 123-4567</div>
+                        <p>Call this number to make a donation</p>
+                    </div>
+                    
+                    <div class="terms">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="signupBtn">Create Account</button>
+                    
+                    <div class="loading" id="signupLoading">
+                        <div class="spinner"></div>
+                        <p>Creating account...</p>
+                    </div>
+                </form>
+                
+                <div class="social-login">
+                    <p>Or continue with</p>
+                    <div class="social-icons">
+                        <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="google"><i class="fab fa-google"></i></a>
+                        <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="toggle-form">
+                    <p>Already have an account?</p>
+                    <button class="toggle-btn" id="showLogin">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginContainer = document.getElementById('loginFormContainer');
+        const signupContainer = document.getElementById('signupFormContainer');
+        const showSignupBtn = document.getElementById('showSignup');
+        const showLoginBtn = document.getElementById('showLogin');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const loginMessage = document.getElementById('loginMessage');
+        const signupMessage = document.getElementById('signupMessage');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const loginLoading = document.getElementById('loginLoading');
+        const signupLoading = document.getElementById('signupLoading');
+        
+        // Password toggle functionality
+        document.getElementById('loginPasswordToggle').addEventListener('click', function() {
+            const passwordInput = document.getElementById('loginPassword');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        document.getElementById('signupPasswordToggle').addEventListener('click', function() {
+            const passwordInput = document.getElementById('signupPassword');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        // Toggle between login and signup forms
+        showSignupBtn.addEventListener('click', function() {
+            loginContainer.classList.add('hidden');
+            signupContainer.classList.remove('hidden');
+            loginMessage.classList.add('hidden');
+        });
+        
+        showLoginBtn.addEventListener('click', function() {
+            signupContainer.classList.add('hidden');
+            loginContainer.classList.remove('hidden');
+            signupMessage.classList.add('hidden');
+        });
+        
+        // Simulate API base URL
+        const API_BASE = 'https://jsonplaceholder.typicode.com';
+        
+        // Show message function
+        function showMessage(element, message, isSuccess) {
+            element.textContent = message;
+            element.className = 'message ' + (isSuccess ? 'success' : 'error');
+            element.classList.remove('hidden');
+        }
+        
+        // Hide message function
+        function hideMessage(element) {
+            element.classList.add('hidden');
+        }
+        
+        // Show loading indicator
+        function showLoading(loadingElement, buttonElement) {
+            loadingElement.style.display = 'block';
+            buttonElement.disabled = true;
+        }
+        
+        // Hide loading indicator
+        function hideLoading(loadingElement, buttonElement) {
+            loadingElement.style.display = 'none';
+            buttonElement.disabled = false;
+        }
+        
+        // Login form submission
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Show loading
+            showLoading(loginLoading, loginBtn);
+            hideMessage(loginMessage);
+            
+            try {
+                // Simulate API call to login endpoint
+                const response = await fetch(`${API_BASE}/users`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    // Simulate successful login
+                    setTimeout(() => {
+                        hideLoading(loginLoading, loginBtn);
+                        showMessage(loginMessage, 'Login successful! Redirecting...', true);
+                        
+                        // Simulate redirect after delay
+                        setTimeout(() => {
+                            alert(`Welcome back! You've been logged in as ${email}`);
+                        }, 1500);
+                    }, 1500);
+                } else {
+                    throw new Error('Login failed');
+                }
+            } catch (error) {
+                hideLoading(loginLoading, loginBtn);
+                showMessage(loginMessage, 'Invalid email or password. Please try again.', false);
+            }
+        });
+        
+        // Signup form submission
+        signupForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const referralCode = document.getElementById('referralCode').value;
+            
+            // Show loading
+            showLoading(signupLoading, signupBtn);
+            hideMessage(signupMessage);
+            
+            try {
+                // Simulate API call to signup endpoint
+                const response = await fetch(`${API_BASE}/users`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        password: password,
+                        referralCode: referralCode
+                    })
+                });
+                
+                if (response.ok) {
+                    // Simulate successful signup
+                    setTimeout(() => {
+                        hideLoading(signupLoading, signupBtn);
+                        showMessage(signupMessage, 'Account created successfully! Redirecting to login...', true);
+                        
+                        // Switch to login form after delay
+                        setTimeout(() => {
+                            signupContainer.classList.add('hidden');
+                            loginContainer.classList.remove('hidden');
+                            signupMessage.classList.add('hidden');
+                            
+                            // Pre-fill email in login form
+                            document.getElementById('loginEmail').value = email;
+                            
+                            // Show success message on login form
+                            showMessage(loginMessage, 'Account created successfully! Please login.', true);
+                        }, 2000);
+                    }, 1500);
+                } else {
+                    throw new Error('Signup failed');
+                }
+            } catch (error) {
+                hideLoading(signupLoading, signupBtn);
+                showMessage(signupMessage, 'Error creating account. Please try again.', false);
+            }
+        });
+        
+        // Social login buttons (for demonstration)
+        document.querySelectorAll('.social-icons a').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const platform = this.classList[1];
+                alert(`Social login with ${platform.charAt(0).toUpperCase() + platform.slice(1)} would open a popup window for authentication.`);
+            });
+        });
+    </script>
+</body>
+</html>
